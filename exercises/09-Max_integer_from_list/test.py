@@ -1,30 +1,48 @@
-import io, sys, os, pytest, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it('The function max_integer must exist')
-def test_function_existence(capsys, app):
-    assert app.max_integer
+import pytest
 
-@pytest.mark.it("The function should return the maximum number from a list")
-def test_output(capsys, app):
-    result = app.max_integer([43,23,6,87,43,1,4,6,3,67,8,3445,3,7,5435,63,346,3,456,734,6,34])
-    assert result == 5435
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it("The function should work with other lists")
-def test_output_2(capsys, app):
-    result = app.max_integer([43,23,6,8733,43,1,4,6,3,67,8,99999,3,7,5435,63])
-    assert result == 99999
 
-@pytest.mark.it("Use the for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)*")
-        assert bool(regex.search(content)) == True
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The function max_integer should exist")
+def test_function_exists():
+    assert callable(run().get("max_integer"))
+
+
+@pytest.mark.it("The function should return the maximum number of the list")
+def test_returned_value():
+    assert run()["max_integer"]([43, 23, 6, 87, 5435, 63, 346]) == 5435
+
+
+@pytest.mark.it("The function should return the maximum number of the list (testing with different values)")
+def test_returned_value_2():
+    assert run()["max_integer"]([43, 23, 8733, 99999, 3]) == 99999
+
+
+@pytest.mark.it("The function should work with negative numbers")
+def test_negative_numbers():
+    assert run()["max_integer"]([-8, -3, -20]) == -3
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
 
 @pytest.mark.it("Use an if statement")
-def test_if():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"if(\s)*")
-        assert bool(regex.search(content)) == True
+def test_use_if():
+    assert re.search(r"\bif\b", source())

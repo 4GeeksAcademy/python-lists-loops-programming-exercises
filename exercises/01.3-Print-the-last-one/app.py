@@ -1,13 +1,12 @@
-# import the random package here "import random"
+# The random module is needed to generate the list
 import random
 
 def generate_random_list():
     aux_list = []
-    randonlength = random.randint(1, 100)
+    random_length = random.randint(1, 100)
 
-    for i in range(randonlength):
-        aux_list.append(randonlength)
-        i += i
+    for i in range(random_length):
+        aux_list.append(random.randint(1, 100))
     return aux_list
 
 my_stupid_list = generate_random_list()

@@ -4,7 +4,7 @@ Estás trabajando con un DJ que necesita un programa que pueda crear ritmos para
 
 ## 📝 Instrucciones:
 
-1. Crea una función `lyrics_generator` que reciba una lista. La lista pasada a la función será algo como esto:
+1. Crea una función `lyrics_generator` que reciba una lista y devuelva un string. La lista pasada a la función será algo como esto:
 
 ```py
 [0,0,1,1,0,0,0]
@@ -14,15 +14,15 @@ Estás trabajando con un DJ que necesita un programa que pueda crear ritmos para
 
 3. Por cada `1` añade el string `Drop the bass`.
 
-4. **Adicionalmente**, si encuentras un `1` tres veces seguidas, también debes añadir el string `!!!Break the bass!!!`
+4. **Adicionalmente**, si encuentras un `1` tres veces seguidas, también debes añadir el string `!!!Break the bass!!!`.
 
 ## 💡 Pistas:
 
 - Recuerda usar variables auxiliares.
 
-- Declara una variable para almacenar tus strings.
+- Declara una variable para almacenar tu string.
 
-- Declara una variable para contar y sumar.
+- Declara una variable para contar cuántos `1` seguidos has encontrado y reiníciala cuando encuentres un `0`.
 
 ## 💻 Resultado esperado:
 

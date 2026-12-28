@@ -1,32 +1,36 @@
-import io, sys, pytest, os, random, re
+import os
+import re
+import runpy
 
-@pytest.mark.it("Import the random package")
-def test_import_random():
-    path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"import(\s)+random")
-        assert bool(regex.search(content)) == True
+import pytest
 
-@pytest.mark.it("Use a for loop to loop 10 times")
-def test_for_loop():
-    path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)+(\w)+(\s){1,3}in(\s){1,3}range")
-        assert bool(regex.search(content)) == True
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("Use the randint function to add a random number to the list each time you loop")
-def test_for_randint():
-    path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"random\.randint\s*\(\s*\d+\s*,\s*\d+\s*\)")
-        assert bool(regex.search(content)) == True
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
 
-@pytest.mark.it("The list my_list should have 15 items in the end")
-def test_for_size():
-    from app import my_list
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Use a for loop to repeat the action 10 times")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
+
+@pytest.mark.it("Use the function randint() to get the random numbers")
+def test_use_randint():
+    assert re.search(r"\brandint\s*\(", source())
+
+
+@pytest.mark.it("The list my_list should end with 15 items: the 5 original ones and 10 new integers")
+def test_list_items():
+    my_list = run()["my_list"]
     assert len(my_list) == 15
+    assert my_list[:5] == [4, 5, 734, 43, 45]
+    assert all(isinstance(number, int) for number in my_list)

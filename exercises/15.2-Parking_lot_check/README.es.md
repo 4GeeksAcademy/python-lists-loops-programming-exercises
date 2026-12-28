@@ -16,15 +16,21 @@ parking_state = [
 ]
 ```
 
+Cada número es el estado de una posición:
+
++ `1`: puesto ocupado.
++ `2`: puesto disponible.
++ `0`: no es un puesto de estacionamiento.
+
 ## 📝 Instrucciones:
 
-1. Crea una función `get_parking_lot()` que devuelva un diccionario con `total_slots` (cantidad total de puestos), `available_slots` (puestos disponibles) y `occupied_slots`(puestos ocupados) así:
+1. Crea una función `get_parking_lot()` que reciba la matriz y devuelva un diccionario con `total_slots` (cantidad total de puestos), `available_slots` (puestos disponibles) y `occupied_slots` (puestos ocupados), así (estos son los valores del estacionamiento de arriba):
 
 ```py
 state = {
-     total_slots: 12,
-     available_slots: 3,
-     occupied_slots: 9
+    "total_slots": 24,
+    "available_slots": 3,
+    "occupied_slots": 21
 }
 ```
 
@@ -34,4 +40,4 @@ state = {
   
 - Tienes que hacer un bucle anidado.
 
-- Compara los estados (`state`)
+- Usa un condicional para comparar el valor de cada posición.

@@ -2,13 +2,13 @@
 
 Another looping function that is available in Python is the `filter()` function.
 
-Its main purpose is to remove elements from the original list and return a new list with the result.
+It keeps only the elements for which your function returns `True`. The original list does not change, and you can get the result as a new list with `list()`.
 
-The code on the left is filtering the odd numbers from the `all_numbers` list.
+The starter code keeps only the odd numbers of the `all_numbers` list.
 
 ## 📝 Instructions:
 
-1. Please update the filtering function so it filters all the numbers bigger than `10`.
+1. Please update the filtering function so it keeps only the numbers greater than `10`.
 
 ## 💻 Expected result:
 

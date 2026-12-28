@@ -6,11 +6,13 @@ After some malicious code, mainly by Mr. Smith, the Matrix has some gaping holes
 
 1. Create a function called `matrix_builder`, which will expect 1 parameter (an integer):
 
-+ This number represents the amount of rows and columns for the matrix.
++ This number represents the number of rows and columns for the matrix.
 
 + Example: 5 means that the matrix should be 5x5.
 
-2. This function should return a list of lists that represent the matrix.
+2. This function should return a list of lists that represents the matrix.
+
+3. Call the function and print the result.
 
 ## 💻 Expected result:
 

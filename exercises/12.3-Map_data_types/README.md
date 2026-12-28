@@ -1,10 +1,10 @@
 # `12.3` Map data types
 
-Sometimes lists come with mixed values, and you need to unify them into only one data type.
+Sometimes lists come with mixed values, and you need to know the data type of each one.
 
 ## 📝 Instructions:
 
-1. Update the `type_list` function to make it create a `new_list` that contains the data types of each corresponding item from the original list.
+1. Update the `type_list` function so that it returns the data type of the item it receives. That way, `new_list` will contain the data type of each item from the original list.
 
 ## 💡 Hints:
 

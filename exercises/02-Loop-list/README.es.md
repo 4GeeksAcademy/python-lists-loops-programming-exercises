@@ -2,13 +2,13 @@
 
 ## 📝 Instrucciones:
 
-1. Imprimir todos los elementos en la consola, en lugar de solo un elemento de la lista.
+1. Imprime todos los elementos en la consola, en lugar de solo un elemento de la lista.
 
 > Tendrás que iterar a lo largo de la lista entera usando un bucle `for`.
 
 ## 💡 Pista:
 
-+ Si tu objetivo es imprimir cada elemento, que es una tarea repetitiva, podemos usar un bucle. Piensa, por cada item(`each_item`) de `my_list`, ¿Qué queremos? Podemos hacer la referencia a cada item usando `each_item` y ejecutar cualquier operación que queramos en cada iteración.
++ Si tu objetivo es imprimir cada elemento, que es una tarea repetitiva, podemos usar un bucle. Piensa, por cada elemento (`each_item`) de `my_list`, ¿qué queremos? Podemos hacer referencia a cada elemento usando `each_item` y ejecutar cualquier operación que queramos en cada iteración.
 
 ## 💻 Resultado esperado:
 
@@ -28,8 +28,7 @@
 5
 34
 2
-3
-5
+35
 5365743
 52
 34

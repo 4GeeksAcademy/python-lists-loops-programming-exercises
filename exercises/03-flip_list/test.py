@@ -1,20 +1,34 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-# @pytest.mark.it('1. You should create a variable named new_list')
-# def test_variable_exists(app):
-#     try:
-#         assert app.new_list
-#     except AttributeError:
-#         raise AttributeError("The variable 'new_list' should exist on app.py")
+import pytest
 
-# FOR SOME REASON IS NOT WORKING THIS CODE ABOVE
-
-@pytest.mark.it("Flip the entire list")
-def test_flip(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert "[60, 32, 5, 23, 87, 67, 45]" in captured.out
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The variable new_list should contain the items of sample_list in reverse order")
+def test_new_list():
+    assert run().get("new_list") == [60, 32, 5, 23, 87, 67, 45]
+
+
+@pytest.mark.it("Use a loop")
+def test_use_loop():
+    assert re.search(r"\b(?:for|while)\b", source())
+
+
+@pytest.mark.it("Print new_list on the console")
+def test_output(capsys):
+    run()
+    assert '[60, 32, 5, 23, 87, 67, 45]\n' in capsys.readouterr().out

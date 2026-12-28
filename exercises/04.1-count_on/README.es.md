@@ -8,7 +8,7 @@ Como has visto en el ejercicio anterior, tu lista puede ser una mezcla de difere
 
 1. Itera la lista dada (`my_list`).
 
-2. Mete los tipos de datos `dict` y `list` encontrados en una nueva lista llamada `new_list`.
+2. Añade los elementos cuyo tipo de dato sea `dict` o `list` a una nueva lista llamada `new_list`.
 
 3. Imprime la variable `new_list`.
 
@@ -21,7 +21,7 @@ Como has visto en el ejercicio anterior, tu lista puede ser una mezcla de difere
 Así es como puedes imprimir TODOS los elementos:
 
 ```py
-my_list = [42, true, "towel", [2,1], 'hello', 34.4, {"name": "juan"}]
+my_list = [42, True, "towel", [2,1], 'hello', 34.4, {"name": "juan"}]
 
 for x in my_list:
     print(x)

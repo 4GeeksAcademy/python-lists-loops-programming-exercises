@@ -2,13 +2,13 @@
 
 As you saw in the last exercise, your list can be a mix of different types of data.
 
-Would you be so kind to add all the items with data-type `dict` and `list` of the list named `my_list` into a new list named `new_list`?
+Would you be so kind as to add all the items with data-type `dict` and `list` of the list named `my_list` into a new list named `new_list`?
 
 ## 📝 Instructions:
 
 1. Loop the given list.
 
-2. Push the data-types `dict` and `list` found to a new list called `new_list`.
+2. Add the items whose data-type is `dict` or `list` to a new list called `new_list`.
 
 3. Print the variable `new_list`.
 
@@ -21,7 +21,7 @@ Would you be so kind to add all the items with data-type `dict` and `list` of th
 Here is how to print ALL the items.
 
 ```py
-my_list = [42, true, "towel", [2,1], 'hello', 34.4, {"name": "juan"}]
+my_list = [42, True, "towel", [2,1], 'hello', 34.4, {"name": "juan"}]
 
 for x in my_list:
     print(x)

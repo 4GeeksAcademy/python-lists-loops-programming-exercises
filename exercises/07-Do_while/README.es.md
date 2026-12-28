@@ -1,6 +1,6 @@
 # `07` Do While
 
-La función `while()` es otro ejemplo de bucle en Python, es menos común usarla, pero es un bucle:
+El bucle `while` es el otro bucle disponible en Python. Se usa menos y repite su código mientras una condición sea verdadera:
 
 ```py
 x = 1
@@ -17,12 +17,11 @@ while x < 6:
 
 ## 💡 Pista:
 
-+ https://www.w3schools.com/python/python_while_loops.asp
++ Recuerda actualizar tu variable en cada iteración; si no, el bucle nunca terminará: https://www.w3schools.com/python/python_while_loops.asp
 
 ## 💻 Resultado esperado:
 
 ```py
-Ejemplo de salida en la consola:
 
 20!
 19

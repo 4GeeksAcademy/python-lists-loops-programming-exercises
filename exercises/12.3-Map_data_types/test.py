@@ -1,14 +1,29 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it("Print all data types from the mixed_list")
-def test_multp(capsys, app):
-    import app
-    captured = capsys.readouterr()
-    assert "[<class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'int'>, <class 'int'>]\n" in captured.out
+import pytest
 
-@pytest.mark.it("Use the map function to return the data type")
-def test_map():
-    f = open(os.path.dirname(os.path.abspath(__file__))+'/app.py')
-    content = f.read()
-    assert content.find("map") > 0
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
+
+
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Print the data type of each item")
+def test_output(capsys):
+    run()
+    assert "[<class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'int'>, <class 'int'>]\n" in capsys.readouterr().out
+
+
+@pytest.mark.it("Use the function map()")
+def test_use_map():
+    assert re.search(r"\bmap\s*\(", source())

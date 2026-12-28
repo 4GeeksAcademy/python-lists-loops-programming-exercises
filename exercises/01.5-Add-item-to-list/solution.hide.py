@@ -1,4 +1,4 @@
-# Remember to import random function here
+# Remember to import the random module here
 import random
 
 my_list = [4, 5, 734, 43, 45]

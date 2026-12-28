@@ -8,7 +8,7 @@ Este bucle está iterando la lista de principio a fin, incrementando uno en uno.
 
 ## 💻 Resultado esperado:
 
-```js
+```py
 12
 25
 23

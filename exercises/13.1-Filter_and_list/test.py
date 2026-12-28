@@ -1,21 +1,29 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it("The output should contain names that begin with "R" only")
-def test_output(capsys, app):
-    import app
-    captured = capsys.readouterr()
-    assert "['Romario', 'Roosevelt']\n" in captured.out
+import pytest
 
-@pytest.mark.it("Use the filter function")
-def test_map():
-    f = open(os.path.dirname(os.path.abspath(__file__)) + '/app.py')
-    content = f.read()
-    assert content.find("filter") > 0
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-# @pytest.mark.it("Create the variable resulting_names")
-# def test_variable_exists(app):
-#     try:
-#         app.resulting_names
-#     except AttributeError:
-#         raise AttributeError("The variable 'resulting_names' should exist on app.py")
+
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Print only the names that begin with R")
+def test_output(capsys):
+    run()
+    assert "['Romario', 'Roosevelt']\n" in capsys.readouterr().out
+
+
+@pytest.mark.it("Use the function filter()")
+def test_use_filter():
+    assert re.search(r"\bfilter\s*\(", source())

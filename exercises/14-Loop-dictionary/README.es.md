@@ -1,6 +1,6 @@
 # `14` Loop A Dictionary
 
-Los diccionarios nos permiten identificar cada elemento por una clave `key`, a diferencia de las listas en donde simplemente hay valores e índices. Para definir un diccionario, se encierra el listado de valores entre llaves. Las parejas de clave y valor se separan con comas, y la clave y el valor se separan con dos puntos: 
+Los diccionarios nos permiten identificar cada elemento por una clave `key`, a diferencia de las listas en donde simplemente hay valores e índices. Para definir un diccionario, se encierra su contenido entre llaves. Las parejas de clave y valor se separan con comas, y la clave y el valor se separan con dos puntos:
 
 ```py
 {
@@ -43,7 +43,7 @@ for key in spanish_translations:
 
 ## 📝 Instrucciones:
 
-1. Añade programáticamente las siguientes traducciones al diccionario `spanish_translations`:
+1. Sin modificar la primera línea, añade programáticamente las siguientes traducciones al diccionario `spanish_translations`:
 
 ```txt
 love -> amor

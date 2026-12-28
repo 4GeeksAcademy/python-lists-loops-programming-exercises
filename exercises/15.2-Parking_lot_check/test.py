@@ -1,27 +1,26 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import runpy
 
-@pytest.mark.it("Create the function get_parking_lot")
-def test_variable_exists(app):
-    try:
-        app.get_parking_lot
-    except AttributeError:
-        raise AttributeError("The function get_parking_lot should exist on app.py")
+import pytest
 
-@pytest.mark.it('The function get_parking_lot should return a dictionary with the correct values')
-def test_correct_output(app):
-    value1 = [[1,1,1], [0,0,0], [1,1,2]]
-    result1 = {'total_slots': 6, 'available_slots': 1, 'occupied_slots': 5}
-    try:
-        assert app.get_parking_lot(value1) == result1
-    except AttributeError:
-        raise AttributeError("The function get_parking_lot should exist on app.py")
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('The function get_parking_lot should return a dictionary with the correct values. Testing with a different matrix')
-def test_different_values(app):
-    value1 = [[1,2,1,0], [0,1,0,2], [1,0,1,1]]
-    result1 = {'total_slots': 8, 'available_slots': 2, 'occupied_slots': 6}
-    try:
-        assert app.get_parking_lot(value1) == result1
-    except AttributeError:
-        raise AttributeError("The function get_parking_lot should exist on app.py")
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The function get_parking_lot should exist")
+def test_function_exists():
+    assert callable(run().get("get_parking_lot"))
+
+
+@pytest.mark.it("The function should return a dictionary with the correct values")
+def test_returned_value():
+    assert run()["get_parking_lot"]([[1, 1, 1], [0, 0, 0], [1, 1, 2]]) == {"total_slots": 6, "available_slots": 1, "occupied_slots": 5}
+
+
+@pytest.mark.it("The function should return a dictionary with the correct values (testing with different values)")
+def test_returned_value_2():
+    assert run()["get_parking_lot"]([[1, 2, 1, 0], [0, 1, 0, 2], [1, 0, 1, 1]]) == {"total_slots": 8, "available_slots": 2, "occupied_slots": 6}

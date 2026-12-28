@@ -9,8 +9,7 @@ La única forma de borrar a `Daniella` de la lista (sin trampas) sería crear un
 
 ## 💻 Resultado esperado:
 
- ```py
-Resultado:
+```py
 
 ['juan', 'ana', 'michelle', 'stefany', 'lucy', 'barak']
 ['ana', 'michelle', 'daniella', 'stefany', 'lucy', 'barak']

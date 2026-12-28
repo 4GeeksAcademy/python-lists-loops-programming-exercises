@@ -1,6 +1,6 @@
 # `07` Do While
 
-DO DO DO. The `while()` function is another loop example in Python and is less commonly used, but it is still a loop.
+DO DO DO. The `while` loop is the other loop available in Python. It is less commonly used, and it repeats its code as long as a condition is true.
 
 ```py
 x = 1
@@ -17,12 +17,11 @@ while x < 6:
 
 ## 💡 Hint:
 
-+ https://www.w3schools.com/python/python_while_loops.asp
++ Remember to update your variable on each iteration, otherwise the loop will never end: https://www.w3schools.com/python/python_while_loops.asp
 
 ## 💻 Expected result:
 
 ```py
-Example Output on the console:
 
 20!
 19

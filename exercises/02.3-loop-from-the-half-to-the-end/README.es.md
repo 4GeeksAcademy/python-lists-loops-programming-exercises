@@ -1,7 +1,7 @@
 
 # `02.3` Loop from the half to the end
 
-Este bucle no está iterándolo todo... porque las variables `initial_value`, `stop_value` e `increasing_value` son iguales a cero.
+Este bucle no está iterando nada... porque las variables `initial_value`, `stop_value` e `increase_value` son iguales a cero.
 
 ## 📝 Instrucciones:
 

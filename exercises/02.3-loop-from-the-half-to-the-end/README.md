@@ -4,7 +4,7 @@ tutorial: "https://www.youtube.com/watch?v=SzX_AdVBRn4"
 
 # `02.3` Loop from the half to the end
 
-This loop is not looping at all... because the variables `initial_value`, `stop_value` and `increasing_value` are equal to zero.
+This loop is not looping at all... because the variables `initial_value`, `stop_value` and `increase_value` are equal to zero.
 
 ## 📝 Instructions:
 

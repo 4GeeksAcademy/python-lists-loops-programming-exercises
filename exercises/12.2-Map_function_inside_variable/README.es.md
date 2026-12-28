@@ -6,7 +6,7 @@ La función ya definida `prepender` devuelve lo que sea que se le pase pero agre
 
 ## 📝 Instrucciones:
 
-1. Por favor, mapea la lista de nombres usando la función `prepender` para crear una nueva lista que se parezca a esto:
+1. Por favor, mapea la lista de nombres usando la función `prepender` para crear una nueva lista e imprímela en la consola.
 
 ## 💻 Resultado esperado:
 

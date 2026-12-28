@@ -38,7 +38,7 @@ We can incorporate additional parameters to further specify (now could be a good
 
 ## 💡 Hints:
 
-- This how you loop: https://www.w3schools.com/python/python_for_loops.asp
+- This is how you loop: https://www.w3schools.com/python/python_for_loops.asp
 
 ## 💻 Expected result:
 

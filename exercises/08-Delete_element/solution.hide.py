@@ -2,10 +2,11 @@ people = ['juan','ana','michelle','daniella','stefany','lucy','barak']
 
 def delete_person(person_name):
     # Your code here
-    updated_people = list(people)
+    updated_people = []
 
-    if person_name in updated_people:
-        updated_people.remove(person_name)
+    for person in people:
+        if person != person_name:
+            updated_people.append(person)
     
     return updated_people
     
