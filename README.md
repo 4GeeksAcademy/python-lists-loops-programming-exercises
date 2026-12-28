@@ -3,7 +3,7 @@
 
 <a href="https://www.4geeksacademy.co"><img height="280" align="right" src="https://github.com/4GeeksAcademy/python-lists-loops-programming-exercises/blob/master/python-lp-badge.png"></a>
 
-> By [@alesanchezr](https://twitter.com/alesanchezr) and [otros colaboradores](https://github.com/4GeeksAcademy/python-lists-loops-programming-exercises/graphs/contributors) at [4Geeks Academy](https://4geeksacademy.co/)
+> By [@alesanchezr](https://twitter.com/alesanchezr) and [other contributors](https://github.com/4GeeksAcademy/python-lists-loops-programming-exercises/graphs/contributors) at [4Geeks Academy](https://4geeksacademy.co/)
 
 
 ![last commit](https://img.shields.io/github/last-commit/4geeksacademy/python-lists-loops-programming-exercises)
@@ -16,9 +16,9 @@
 
 Lists and loops are one of the most challenging topics to grasp when learning how to code. You will learn:
 
-+ All the possible ways to loop in Python.
+1. All the possible ways to loop in Python.
 
-+ Looping lists, tuples, dictionaries and other data structures. 
+2. Looping lists, tuples, dictionaries and other data structures.
 
 The entire tutorial is 👆 interactive, ✅ auto-graded, and has 📹 video tutorials.
 
@@ -33,13 +33,13 @@ This LearnPack is part of a series. We recommend completing them in order:
 | 1 | [Python for Beginners](https://github.com/4GeeksAcademy/python-beginner-programming-exercises/blob/master/README.md) | print, variables, input and basic operations |
 | 2 | [Python Functions](https://github.com/4GeeksAcademy/python-functions-programming-exercises/blob/master/README.md) | defining and calling functions, parameters and return |
 | 3 | **Python Lists and Loops** (📍 you are here) | lists, for/while loops and iteration patterns |
-| 4 | [Master Python: Functions and Numbers](https://github.com/4GeeksAcademy/master-python-functions-exercises/blob/main/README.md) | functions, arithmetic operators, the math module, conditionals and simple loops |
-| 5 | [Master Python: Strings and Collections](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.md) | strings, lists, tuples, dictionaries, sets, comprehensions and sorting |
-| 6 | [Master Python: Classes and OOP](https://github.com/4GeeksAcademy/master-python-classes-exercises/blob/main/README.md) | classes, special methods, inheritance, properties, composition, dataclasses and iterators |
+| 4 | [Master Python: Functions and Refactoring](https://github.com/4GeeksAcademy/master-python-functions-exercises/blob/main/README.md) | writing functions, scope, refactoring and modules |
+| 5 | [Master Python: Collections and Nested Data](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.md) | lists, grids, tuples, sets, dictionaries, comprehensions and nested data |
+| 6 | [Master Python: Classes and Data Modeling](https://github.com/4GeeksAcademy/master-python-classes-exercises/blob/main/README.md) | classes, composition, inheritance, dataclasses and type hints |
 
 ⬅️ **Previous:** [Python Functions](https://github.com/4GeeksAcademy/python-functions-programming-exercises)
 
-➡️ **Next:** [Master Python: Functions and Numbers](https://github.com/4GeeksAcademy/master-python-functions-exercises)
+➡️ **Next:** [Master Python: Functions and Refactoring](https://github.com/4GeeksAcademy/master-python-functions-exercises)
 
 <!-- hide -->
 

@@ -2,25 +2,25 @@
 tutorial: "https://www.youtube.com/watch?v=xMg9d0KsYAk"
 ---
 
-# Welcome to Python Lists!
+# Welcome to Python Lists and Loops!
 
 During this course, you will be learning the following concepts:
 
-- What is a list.
+1. What is a list.
 
-- What is a tuple.
+2. What is a tuple.
 
-- Looping a list using `for`.
+3. Looping a list using `for`.
 
-- Mapping lists.
+4. Mapping lists.
 
-- Filter a list.
+5. Filter a list.
 
-- Creating a matrix.
+6. Creating a matrix.
 
-- Merge lists.
+7. Merge lists.
 
-- How to combine and use all these concepts in different ways.
+8. How to combine and use all these concepts in different ways.
 
 Please click on the `Next →` button on the top right to proceed to the first exercise.
 
