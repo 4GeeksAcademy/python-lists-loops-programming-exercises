@@ -12,9 +12,9 @@
 
 5. Luego concatena la lista `even` en `sorted_list`. Recuerda que los números *impares* van primero y luego debes añadirle la lista `even` después.
 
-## 💡 Pista:
+## 💡 Pistas:
 
-+ Crea variables vacías cuando necesites almacenar información.
++ Crea variables (listas) vacías cuando necesites almacenar información.
 
 + Lee sobre el método `extend()`: https://www.w3schools.com/python/ref_list_extend.asp
 
@@ -25,7 +25,7 @@ Debe quedar todo dentro de una sola lista, no debe haber listas anidadas.
 ```py
 sort_odd_even([1, 2, 33, 10, 20, 4])
 
-[1, 33, 2, 10, 20, 4] # <-- Si
+[1, 33, 2, 10, 20, 4] # <-- Sí
 [[1,33], [2,10,20,4]] # <-- No
 ```
 

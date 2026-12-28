@@ -2,7 +2,7 @@
 
 ## 📝 Instructions:
 
-1. Please use the map functionality to loop the list of booleans and create a new list that contains the string `'wiki'` for every `1` and `'woko'` for every `0` that the original list had.
+1. Please use the `map()` function to loop the list of booleans and create a new list that contains the string `'wiki'` for every `1` and `'woko'` for every `0` that the original list had.
 
 2. Print that list on the console.
 
@@ -12,9 +12,9 @@
 
 + Inside your mapping function you need to use a conditional to verify if the current value is `0` or `1`.
 
-+ If the current value is `1` you print the string `'wiki'`.
++ If the current value is `1` you return the string `'wiki'`.
 
-+ If the current value is `0` you print the string `'woko'`.
++ If the current value is `0` you return the string `'woko'`.
 
 ## 💻 Expected result:
 

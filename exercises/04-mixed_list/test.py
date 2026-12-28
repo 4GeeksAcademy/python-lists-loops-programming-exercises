@@ -1,23 +1,34 @@
-import io, sys, os, pytest, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("Print the types of values from list")
-def test_find(capsys, app):
-    import app
-    captured = capsys.readouterr()
-    assert "<class 'int'>\n<class 'bool'>\n<class 'str'>\n<class 'list'>\n<class 'str'>\n<class 'float'>\n<class 'dict'>\n" in captured.out
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-@pytest.mark.it("Use the for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)")
-        assert bool(regex.search(content)) == True
 
-@pytest.mark.it("Use the type() function")
-def test_type():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"type")
-        assert bool(regex.search(content)) == True
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Print the type of each value of the list")
+def test_output(capsys):
+    run()
+    assert "<class 'int'>\n<class 'bool'>\n<class 'str'>\n<class 'list'>\n<class 'str'>\n<class 'float'>\n<class 'dict'>\n" in capsys.readouterr().out
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
+
+@pytest.mark.it("Use the function type()")
+def test_use_type():
+    assert re.search(r"\btype\s*\(", source())

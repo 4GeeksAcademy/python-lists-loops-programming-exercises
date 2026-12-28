@@ -1,15 +1,24 @@
-import io, sys, pytest
+import os
+import re
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it('You have to print the 1st element of the list')
-def test_output_one(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert  "4\n" in captured.out
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
 
-@pytest.mark.it('You have to print the 4th element of the list')
-def test_output_fourd(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert  "43\n" in captured.out
 
+@pytest.mark.it("Print the 1st element of the list")
+def test_first_element(capsys):
+    run()
+    assert re.search(r"\b4\b", capsys.readouterr().out)
+
+
+@pytest.mark.it("Print the 4th element of the list")
+def test_fourth_element(capsys):
+    run()
+    assert re.search(r"\b43\b", capsys.readouterr().out)

@@ -4,7 +4,7 @@ Es posible recorrer una lista usando un bucle `for`, y luego especificar qué ha
 
 ## 📝 Instrucciones:
 
-1. Por favor, usa la función `for` para obtener el menor valor de la lista e imprimirlo en la consola.
+1. Por favor, usa un bucle `for` para obtener el menor valor de la lista e imprimirlo en la consola.
 
 ## 💡 Pistas:
 

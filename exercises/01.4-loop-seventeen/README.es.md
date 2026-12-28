@@ -31,7 +31,7 @@ Podemos incorporar parámetros adicionales para especificar más detalle (ahora 
 
 ## 📝 Instrucciones:
 
-1. Contar del 1 al 17 con un bucle e imprimir cada número en la consola.
+1. Cuenta del 1 al 17 con un bucle e imprime cada número en la consola.
 
 ## 💡 Pistas:
 

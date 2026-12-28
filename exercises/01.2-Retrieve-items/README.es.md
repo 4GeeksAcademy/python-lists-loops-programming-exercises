@@ -1,6 +1,6 @@
 # `01.2` Retrieve items
 
-La única forma de acceder a un elemento particular en una lista (en Python), es usando el índice.
+La forma de acceder a un elemento particular en una lista (en Python) es usando el índice.
 
 Un `index` es un número entero que representa la *posición* a la que quieres acceder en la lista.
 

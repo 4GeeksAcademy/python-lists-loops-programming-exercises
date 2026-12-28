@@ -2,9 +2,7 @@
 
 ## 📝 Instrucciones:
 
-1. Escribe una función para imprimir en la consola los tipos de valores contenidos en la lista en cada posición.
-
-2. Puedes usar el bucle `for`.
+1. Escribe el código para imprimir en la consola el tipo de cada valor de la lista. Usa un bucle `for`.
 
 ## 💡 Pistas:
 

@@ -4,21 +4,21 @@
 
 Write a function `merge_list` that merges two lists and returns a single new list merging all the values of both lists.
 
- 1. Declare an empty list.
+1. Declare an empty list.
 
- 2. Loop the two lists.
+2. Loop through the two lists.
 
- 3. Append the results into an empty list.
+3. Append each item to the new list.
 
- 4. Print the new variable with the merged lists.
+4. Return the new list with all the items.
 
- ## 💡 Hints:
+## 💡 Hints:
 
 + You will have to loop through each list and insert their items into a new list.
 
-+ There are more ways to merge lists in Python. This would be a good time for you to search on the Internet "how to merge lists in python".
++ There are more ways to merge lists in Python. This would be a good time for you to search on the Internet "how to merge lists in Python".
 
- ## 💻 Expected result:
+## 💻 Expected result:
 
 ```py
 ['Lebron', 'Aaliyah', 'Diamond', 'Dominique', 'Aliyah', 'Jazmin', 'Darnell', 'Lucas', 'Jake', 'Scott', 'Amy', 'Molly', 'Hannah', 'Lucas']

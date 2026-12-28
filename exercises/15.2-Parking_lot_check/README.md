@@ -15,15 +15,21 @@ parking_state = [
 ]
 ```
 
+Each number is the state of a position:
+
++ `1`: occupied slot.
++ `2`: available slot.
++ `0`: it is not a parking slot.
+
 ## 📝 Instructions:
 
-1. Create a function `get_parking_lot()` that returns a dictionary with `total_slots`, `available_slots` and `occupied_slots` like the following:
+1. Create a function `get_parking_lot()` that receives the matrix and returns a dictionary with `total_slots`, `available_slots` and `occupied_slots` like the following (these are the values for the parking lot above):
 
 ```python
 state = {
-     total_slots: 12,
-     available_slots: 3,
-     occupied_slots: 9
+    "total_slots": 24,
+    "available_slots": 3,
+    "occupied_slots": 21
 }
 ```
 
@@ -33,4 +39,4 @@ state = {
 
 - You have to do a nested loop.
 
-- Compare the statements.
+- Use a conditional to compare the value of each position.

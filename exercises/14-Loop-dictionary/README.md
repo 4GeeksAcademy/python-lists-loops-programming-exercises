@@ -1,6 +1,6 @@
 # `14` Loop A Dictionary
 
-The dictionaries allow us to identify each element by a `key`, opposed to lists where there are only values and indexes. To define a dictionary, the list of values is enclosed in curly braces. Key and value pairs are separated by commas, and keys are separated from values by colons: 
+The dictionaries allow us to identify each element by a `key`, as opposed to lists where there are only values and indexes. To define a dictionary, its content is enclosed in curly braces. Key and value pairs are separated by commas, and keys are separated from values by colons:
 
 ```py
 {
@@ -43,7 +43,7 @@ for key in spanish_translations:
 
 ## 📝 Instructions:
 
-1. Programmatically add the following translations to the `spanish_translations` dictionary:
+1. Without modifying the first line, programmatically add the following translations to the `spanish_translations` dictionary:
 
 ```txt
 love -> amor

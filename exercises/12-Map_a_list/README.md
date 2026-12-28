@@ -1,6 +1,6 @@
 # `12` Map a list
 
-The `map()` function applies a given function to each item of an "iterable" (list, tuple, etc.) and returns a list of the results.
+The `map()` function applies a given function to each item of an "iterable" (list, tuple, etc.) and returns a *map object* with the results.
 
 ### The syntax of map() is:
 
@@ -16,9 +16,9 @@ map(function, iterable, ...)
 
 #### Return Value from map():
 
-The `map()` function applies to a given function and, in particular, to each item of an iterable to return a list of the results.
+The `map()` function returns a *map object*, not a list.
 
-The returned value from `map()` (map object) then can be passed to functions like `list()` (to create a list), `set()` (to create a set) and so on.
+That value can then be passed to functions like `list()` (to create a list), `set()` (to create a set) and so on.
 
 ## 📝 Instructions:
 
@@ -35,5 +35,5 @@ The returned value from `map()` (map object) then can be passed to functions lik
 + To convert from Celsius to Fahrenheit, multiply the Celsius temperature by 9/5 and add 32.
 
 ```text
-(Cº * 9/5) + 32
+(°C * 9/5) + 32
 ```

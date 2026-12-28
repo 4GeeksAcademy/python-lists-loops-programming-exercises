@@ -16,15 +16,13 @@ returns the length of `list_name`.
 
 ## 📝 Instructions:
 
-1. Import `random` at the beginning of the file.
+1. Create a variable named `the_last_one`, and assign it the LAST element of `my_stupid_list`.
 
-2. Create a variable named `the_last_one`, and assign it the LAST element of `my_stupid_list`.
-
-3. Print `the_last_one` to the console.
+2. Print `the_last_one` to the console.
 
 ## 💡 Hints:
 
-+ To use the random functionality, we must import. The most effective way is by using `import random` at the beginning of the document.
++ The list is generated with the `random` module. To use a module we must import it, that is why `import random` is at the beginning of the file.
 
 + For more information about importing, check out the Python documentation: https://docs.python.org/3/reference/import.html?highlight=importing.
 

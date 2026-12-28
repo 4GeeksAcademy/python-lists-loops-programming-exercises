@@ -6,7 +6,7 @@ The already defined function `prepender` returns whatever is passed to it but is
 
 ## 📝 Instructions:
 
-1. Please map the names list using the `prepender` function to create a new list that looks like this:
+1. Please map the names list using the `prepender` function to create a new list, and print it on the console.
 
 ## 💻 Expected result:
 

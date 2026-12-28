@@ -1,36 +1,44 @@
-import io, sys, pytest, os, re, app
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it('The variable "names" should exist')
-def test_variable_exists():
-    try:
-        app.names
-    except AttributeError:
-        raise AttributeError('The variable "names" should exist on app.py')
+import pytest
 
-@pytest.mark.it('You have to set the second element of the list to "Steven"')
-def test_change_second():
-    try:
-        assert app.names[1] == "Steven"
-    except AttributeError:
-        raise AttributeError('The second element of the list "names" should should be "Steven"')
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('You have to change the first element of the list to the third + the fifth element')
-def test_change_first():
-    try:
-        assert app.names[0] == "RuthPedro"
-    except AttributeError:
-        raise AttributeError('The first element of the list "names" should should be "RuthPedro"')
 
-@pytest.mark.it("You have to use a for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s*)+\S+(\s*)+in(\s*)+range.*")
-        assert bool(regex.search(content)) == True
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-@pytest.mark.it('You should print the list "names" reversed')
-def test_output(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert "Pepe\nBart\nCesco\nFernando\nLou\nMaria\nPedro\nLebron\nRuth\nSteven\nRuthPedro\n" in captured.out
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The second element of the list should be 'Steven'")
+def test_second_element():
+    assert run()["names"][1] == "Steven"
+
+
+@pytest.mark.it("The last element of the list should be 'Pepe'")
+def test_last_element():
+    assert run()["names"][-1] == "Pepe"
+
+
+@pytest.mark.it("The first element should be the third element concatenated to the fifth one")
+def test_first_element():
+    assert run()["names"][0] == "RuthPedro"
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
+
+@pytest.mark.it("Print the list from the end to the beginning")
+def test_output(capsys):
+    run()
+    assert 'Pepe\nBart\nCesco\nFernando\nLou\nMaria\nPedro\nLebron\nRuth\nSteven\nRuthPedro\n' in capsys.readouterr().out

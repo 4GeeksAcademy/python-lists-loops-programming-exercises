@@ -1,17 +1,28 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("Create the function lyrics_generator")
-def test_variable_exists(app):
-    try:
-        app.lyrics_generator
-    except AttributeError:
-        raise AttributeError("The function lyrics_generator should exist on app.py")
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
 
 
-@pytest.mark.it("Print the expected strings")
-def test_output(capsys, app):
-    import app
-    captured = capsys.readouterr()
-    assert 'Boom Boom Drop the bass Drop the bass Boom Boom Boom \nBoom Boom Drop the bass Drop the bass Drop the bass !!!Break the bass!!! Boom Boom Boom \nBoom Boom Boom \nDrop the bass Boom Drop the bass \nDrop the bass Drop the bass Drop the bass !!!Break the bass!!! \n' in captured.out
+@pytest.mark.it("The function lyrics_generator should exist")
+def test_function_exists():
+    assert callable(run().get("lyrics_generator"))
+
+
+@pytest.mark.it("The function should return the lyrics for each list of beats")
+@pytest.mark.parametrize("beats, lyrics", [
+    ([0, 0, 1, 1, 0, 0, 0], "Boom Boom Drop the bass Drop the bass Boom Boom Boom"),
+    ([1, 1, 1, 0], "Drop the bass Drop the bass Drop the bass !!!Break the bass!!! Boom"),
+    ([1, 1, 0, 1], "Drop the bass Drop the bass Boom Drop the bass"),
+    ([0, 0, 0], "Boom Boom Boom"),
+])
+def test_returned_lyrics(beats, lyrics):
+    # Extra spaces are not compared
+    assert run()["lyrics_generator"](beats).split() == lyrics.split()

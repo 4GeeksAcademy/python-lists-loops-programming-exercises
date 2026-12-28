@@ -2,7 +2,7 @@
 
 ## 📝 Instructions:
 
-1. At this time, the function `format_greeting` is printing the names only. Please update the mapping function so it creates a list where each item contains the following:
+1. At this time, the function `format_greeting` is returning the names only. Please update the function so it creates a list where each item contains the following:
 
 ```py
 'Hello, my name is <name> and I am <age> years old'
@@ -14,7 +14,7 @@
 
 + Take your time to understand the already defined `calculate_age` function.
 
-+ Search in Google "How to get the age of a given birth date in python".
++ Search in Google "How to get the age of a given birth date in Python".
 
 + Inside your `format_greeting` function you have to return a concatenation.
 

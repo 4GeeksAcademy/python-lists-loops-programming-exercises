@@ -1,38 +1,39 @@
-import io, sys, os, pytest, re, app
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it("The variable 'new_list' should exist")
-def test_variable_exists():
-    assert app.new_list != None
+import pytest
 
-@pytest.mark.it("The variable 'new_list' should contain data-types of 'dict' and 'list'")
-def test_variable_value():
-    assert app.new_list == [[2, 1], {'name': 'juan'}]
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it("You have to use a for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)")
-        assert bool(regex.search(content)) == True
 
-@pytest.mark.it("You have to use an if statement")
-def test_if():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"if(\s)")
-        assert bool(regex.search(content)) == True
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-@pytest.mark.it("You should use print()")
-def test_print():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"print\(new_list\)")
-        assert bool(regex.search(content)) == True
 
-@pytest.mark.it("You have to print the value of the variable 'new_list' in the console")
-def test_all_data_type(capsys, app):
-    app()
-    captured = capsys.readouterr()
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
 
-    assert "[[2, 1], {'name': 'juan'}]\n" in captured.out
+
+@pytest.mark.it("The variable new_list should contain only the items of type dict and list")
+def test_new_list():
+    assert run().get("new_list") == [[2, 1], {"name": "juan"}]
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
+
+@pytest.mark.it("Use an if statement")
+def test_use_if():
+    assert re.search(r"\bif\b", source())
+
+
+@pytest.mark.it("Print the variable new_list")
+def test_output(capsys):
+    run()
+    assert "[[2, 1], {'name': 'juan'}]\n" in capsys.readouterr().out

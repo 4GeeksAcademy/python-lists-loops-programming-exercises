@@ -1,44 +1,38 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it('You should create a function named "data_transformer"')
-def test_variable_exists(app):
-    try:
-        assert app.data_transformer
-    except AttributeError:
-        raise AttributeError('The function "data_transformer" should exists')
+import pytest
 
-@pytest.mark.it('The function named data_transformer should return the correct output')
-def test_function_value1(app):
-    try:
-        incoming_ajax_data = [
-	        { "name": 'Mario', "last_name": 'Montes' },
-	        { "name": 'Joe', "last_name": 'Biden' },
-	        { "name": 'Bill', "last_name": 'Clon' },
-	        { "name": 'Hilary', "last_name": 'Mccafee' },
-	        { "name": 'Bobby', "last_name": 'Mc birth' }
-        ]
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-        assert app.data_transformer(incoming_ajax_data) == ['Mario Montes', 'Joe Biden', 'Bill Clon', 'Hilary Mccafee', 'Bobby Mc birth']
-    except AttributeError:
-        raise AttributeError("The variable 'transformed_data' should have the correct value")
 
-@pytest.mark.it('The function named data_transformer should return the correct output (Testing with a different list)')
-def test_function_value2(app):
-    try:
-        incoming_ajax_data = [
-	        { "name": 'Donald', "last_name": 'Trump' },
-	        { "name": 'Cristiano', "last_name": 'Ronaldo' },
-	        { "name": 'Lebron', "last_name": 'James' },
-	        { "name": 'Steve', "last_name": 'Jobs' }
-        ]
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-        assert app.data_transformer(incoming_ajax_data) == ['Donald Trump', 'Cristiano Ronaldo', 'Lebron James', 'Steve Jobs']
-    except AttributeError:
-        raise AttributeError("The variable 'transformed_data' should have the correct value")
 
-@pytest.mark.it("You should use the map method")
-def test_map_usage():
-    f = open(os.path.dirname(os.path.abspath(__file__)) + '/app.py')
-    content = f.read()
-    assert re.search(r"map\s*\(", content)
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The function data_transformer should exist")
+def test_function_exists():
+    assert callable(run().get("data_transformer"))
+
+
+@pytest.mark.it("The function should return the full name of each user")
+def test_returned_value():
+    assert run()["data_transformer"]([{"name": "Mario", "last_name": "Montes"}, {"name": "Bobby", "last_name": "Mc birth"}]) == ["Mario Montes", "Bobby Mc birth"]
+
+
+@pytest.mark.it("The function should return the full name of each user (testing with different values)")
+def test_returned_value_2():
+    assert run()["data_transformer"]([{"name": "Lebron", "last_name": "James"}]) == ["Lebron James"]
+
+
+@pytest.mark.it("Use the function map()")
+def test_use_map():
+    assert re.search(r"\bmap\s*\(", source())

@@ -12,15 +12,13 @@ Devuelve la longitud de `list_name`.
 
 ## 📝 Instrucciones:
 
-1. Importa la función `random` al inicio del archivo.
+1. Crea una variable llamada `the_last_one` y asígnale el último elemento de `my_stupid_list`.
 
-2. Crea una variable llamada `the_last_one` y asígnale el último elemento de `my_stupid_list`.
-
-3. Imprime `the_last_one` en la consola.
+2. Imprime `the_last_one` en la consola.
 
 ## 💡 Pistas:
 
-+ Para usar la función random, debemos importarla. La forma más efectiva de hacerlo es escribir `import random` al principio del archivo. 
++ La lista se genera con el módulo `random`. Para usar un módulo debemos importarlo, por eso está `import random` al principio del archivo.
 
 + Para más información sobre la importación, consulta la documentación de Python: https://docs.python.org/3/reference/import.html?highlight=importing.
 

@@ -17,7 +17,7 @@ longitude = coordinates_list[0][1]
 
 ## 💡 Pista:
 
-+ Recuerda que el índice en la primera posición es `list[0]`.
++ Recuerda que al primer elemento de una lista se accede con `list[0]`.
 
 ## 💻 Resultado esperado:
 

@@ -6,9 +6,7 @@ tutorial: "https://www.youtube.com/watch?v=tJ-si9lRkUc"
 
 ## 📝 Instructions:
 
-1. Write a function to programmatically print in the console the types of values that the list contains in each position.
-
-2. You can use a `for` loop.
+1. Write the code to print in the console the type of each value in the list. Use a `for` loop.
 
 ## 💡 Hints:
 

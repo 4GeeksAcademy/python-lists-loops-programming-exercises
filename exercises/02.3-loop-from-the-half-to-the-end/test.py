@@ -1,16 +1,29 @@
-import io, sys, pytest, os, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("Loop from the half to the end")
-def test_half_to_end(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert "23\n48\n56432\n55\n23\n25\n12\n" in captured.out
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-@pytest.mark.it("Use the for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)+[a-zA-Z\-_]+(\s)+in(\s)+range.*")
-        assert bool(regex.search(content)) == True
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Print only the second half of the list")
+def test_second_half(capsys):
+    run()
+    assert capsys.readouterr().out.split() == ["23", "48", "56432", "55", "23", "25", "12"]
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())

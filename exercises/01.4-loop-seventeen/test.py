@@ -1,23 +1,31 @@
-import io, sys, os, pytest, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("Use the for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)+[a-zA-Z\-_]+(\s)+in(\s)+range.*")
-        assert bool(regex.search(content)) == True
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-@pytest.mark.it("Use the function print once inside your loop")
-def test_use_print():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"print(\s)*\(")
-        assert bool(regex.search(content)) == True
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
 
 @pytest.mark.it("Print on the console from 1 to 17 (do not print 0)")
-def test_output(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n" in captured.out
+def test_output(capsys):
+    run()
+    output = capsys.readouterr().out
+    assert "0" not in output.splitlines()
+    assert '1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n' in output

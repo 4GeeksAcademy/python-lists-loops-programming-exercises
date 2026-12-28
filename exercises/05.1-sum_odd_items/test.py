@@ -1,23 +1,34 @@
-import io, sys, os, pytest, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it("Print the sum of all odd numbers")
-def test_odd_numbers(capsys):
-    import app
-    captured = capsys.readouterr()
-    assert "251\n" in captured.out
+import pytest
 
-@pytest.mark.it("Use the for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)")
-        assert bool(regex.search(content)) == True
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it("sum_odds function should exist")
+
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The function sum_odds should exist")
 def test_function_exists():
-    import app
-    try:
-        assert app.sum_odds
-    except:
-        raise AttributeError("The function 'sum_odds' should exist")
+    assert callable(run().get("sum_odds"))
+
+
+@pytest.mark.it("Print the sum of all the odd numbers")
+def test_output(capsys):
+    run()
+    assert '251\n' in capsys.readouterr().out
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())

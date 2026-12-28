@@ -1,10 +1,10 @@
 # `12.3` Map data types
 
-Muchas veces las listas vienen con valores mixtos y necesitamos unificarlos dentro de un solo tipo de datos.
+Muchas veces las listas vienen con valores mixtos y necesitamos saber el tipo de dato de cada uno.
 
 ## 📝 Instrucciones:
 
-1. Actualiza la función `type_list()` para hacer que cree una nueva lista (`new_list`) que contenga el tipo de dato que corresponde a cada elemento de la lista original.
+1. Actualiza la función `type_list` para que devuelva el tipo de dato del elemento que recibe. Así, `new_list` contendrá el tipo de dato de cada elemento de la lista original.
 
 ## 💡 Pistas:
 

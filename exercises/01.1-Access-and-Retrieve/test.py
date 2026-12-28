@@ -1,18 +1,28 @@
-import io, sys, pytest
+import os
+import runpy
 
-@pytest.mark.it('Your console has to print the 3rd item from my_list')
-def test_output_one(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert "tuesday\n" in captured.out
+import pytest
 
-@pytest.mark.it('Your code has to print the fourth position from my_list')
-def test_output_two(capsys, app):
-    app()
-    captured = capsys.readouterr()
-    assert "None\n" in captured.out
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('Set the value of thursday to None')
-def test_position_two():
-    from app import my_list
-    assert my_list[4] is None
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Print the 3rd item of my_list")
+def test_third_item(capsys):
+    run()
+    assert "tuesday" in capsys.readouterr().out
+
+
+@pytest.mark.it("Set to None the position where thursday is located")
+def test_thursday_is_none():
+    assert run()["my_list"] == ["sunday", "monday", "tuesday", "wednesday", None, "friday", "saturday"]
+
+
+@pytest.mark.it("Print the position where thursday was located")
+def test_print_none(capsys):
+    run()
+    assert "None" in capsys.readouterr().out

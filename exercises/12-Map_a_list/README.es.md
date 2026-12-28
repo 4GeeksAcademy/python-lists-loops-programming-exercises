@@ -1,6 +1,6 @@
 # `12` Map a list
 
-La función `map()` aplica una función dada a cada elemento de un "iterable" (ya sea lista, tupla, etc.) y devuelve una lista de resultados.
+La función `map()` aplica una función dada a cada elemento de un "iterable" (ya sea lista, tupla, etc.) y devuelve un *map object* con los resultados.
 
 ### La sintaxis de map() es:
  
@@ -16,9 +16,9 @@ map(función, iterable, ...)
 
 #### Valor devuelto por map():
 
-La función `map()` aplica una función dada a cada elemento de un iterable y devuelve una lista de resultados.
+La función `map()` devuelve un *map object*, no una lista.
 
-El valor devuelto por `map()`, que es un *map object*, es pasado a funciones como `list()` (para crear una lista), `set()` (para crear un conjunto) y así.
+Ese valor se puede pasar a funciones como `list()` (para crear una lista), `set()` (para crear un conjunto) y así.
 
 ## 📝 Instrucciones:
 
@@ -32,8 +32,8 @@ El valor devuelto por `map()`, que es un *map object*, es pasado a funciones com
 
 ## 💡 Pista:
 
-+ Para convertir de Celsius a Fahrenheit, multiplica la temperatura en Celsius por 9/5 y luego sumale 32.
++ Para convertir de Celsius a Fahrenheit, multiplica la temperatura en Celsius por 9/5 y luego súmale 32.
 
 ```text
-(Cº * 9/5) + 32
+(°C * 9/5) + 32
 ```

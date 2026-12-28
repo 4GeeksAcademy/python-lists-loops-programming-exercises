@@ -12,4 +12,4 @@
 
 ## 💡 Pista:
 
-+ Probablemente sea buena idea utilizar las funciones `filter()` y `map()`.
++ Usa `filter()` con `filter_colors` para elegir los colores y, después, `map()` con `generate_li` para envolver cada nombre en una etiqueta `<li>`.

@@ -1,22 +1,39 @@
-import io, sys, os, pytest, re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it("Output the new_list with the new items")
-def test_output(capsys, app):
-    import app
-    captured = capsys.readouterr()
-    assert "[1, 'Yahoo', 'Yahoo', 'Yahoo', 1, 'Yahoo', 'Yahoo', 'Yahoo', 1, 1]\n" in captured.out
+import pytest
 
-@pytest.mark.it("Use the for loop")
-def test_for_loop():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"for(\s)")
-        assert bool(regex.search(content)) == True
-        
-@pytest.mark.it("Use if statement")
-def test_if():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"if(\s)")
-        assert bool(regex.search(content)) == True
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
+
+
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Print the new list")
+def test_output(capsys):
+    run()
+    assert "[1, 'Yahoo', 'Yahoo', 'Yahoo', 1, 'Yahoo', 'Yahoo', 'Yahoo', 1, 1]\n" in capsys.readouterr().out
+
+
+@pytest.mark.it("The function should replace each 0 with 'Yahoo'")
+def test_returned_value():
+    assert run()["my_function"]([0, 0, 1, 1, 0]) == ["Yahoo", "Yahoo", 1, 1, "Yahoo"]
+
+
+@pytest.mark.it("Use a for loop")
+def test_use_for():
+    assert re.search(r"\bfor\b", source())
+
+
+@pytest.mark.it("Use an if statement")
+def test_use_if():
+    assert re.search(r"\bif\b", source())
